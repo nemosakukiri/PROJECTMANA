@@ -157,6 +157,8 @@ nav a:hover,nav a.active{border-color:var(--accent);color:var(--accent)}
 /* ESSAYS PAGE */
 .essays-header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
 .essays-grid{display:grid;grid-template-columns:2fr 1fr;gap:3rem;padding:2rem 0}
+.essays-layout{display:grid;grid-template-columns:1fr 220px;gap:3rem;padding:2rem 0;align-items:start}
+.essays-side{position:sticky;top:100px}
 .essay-featured{border-bottom:1px solid var(--rule);padding-bottom:2rem;margin-bottom:2rem}
 .essay-kicker{font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem}
 .essay-title{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;line-height:1.2;margin-bottom:0.8rem}
@@ -404,6 +406,8 @@ footer{border-top:3px solid var(--ink);padding:1.2rem 2rem;display:flex;justify-
 
   /* 論考 */
   .essays-grid{grid-template-columns:1fr}
+  .essays-layout{grid-template-columns:minmax(0,1fr);gap:2rem;padding:1.5rem 0}
+  .essays-side{position:static}
   .essay-sidebar{display:none}
 
   /* 生活保護ガイド */
