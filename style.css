@@ -169,6 +169,32 @@ nav a:hover,nav a.active{border-color:var(--accent);color:var(--accent)}
 .essay-list-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:0.3rem;transition:color 0.15s}
 .essay-list-meta{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--ink-light)}
 .essay-sidebar{}
+
+/* 論考ページ：静かな統一型リスト（2027-01-02）。色は紺1色、余白広め、カードの並び順を固定 */
+#page-essays .essays-header{text-align:center;padding:3rem 0 2rem;border-bottom:none}
+#page-essays .essays-header .page-title{font-family:'Noto Serif JP','Playfair Display',serif;font-size:2.2rem;letter-spacing:0.08em;margin-bottom:0.5rem}
+.ess-kicker{font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.22em;color:var(--accent);margin-bottom:1.1rem}
+#page-essays .essays-header .page-subtitle{font-size:0.88rem}
+.ess-toolbar{display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.ess-seg{display:inline-flex;gap:0.2rem;padding:0.25rem;border:1px solid var(--rule);background:var(--paper);overflow-x:auto;max-width:100%}
+.ess-seg button{font-family:'Noto Sans JP',sans-serif;font-size:0.76rem;font-weight:500;padding:0.4rem 0.9rem;border:none;background:transparent;color:var(--ink-light);cursor:pointer;white-space:nowrap}
+.ess-seg button:hover{color:var(--accent)}
+.ess-seg button.active{background:var(--ink);color:var(--paper)}
+.ess-tools{display:flex;gap:0.8rem;align-items:center}
+.ess-select{font-family:'Noto Sans JP',sans-serif;font-size:0.78rem;padding:0.45rem 0.7rem;border:1px solid var(--rule);background:var(--paper);color:var(--ink);outline:none}
+.ess-count{font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--ink-light)}
+.ess-card{display:grid;grid-template-columns:1fr auto;gap:0.6rem 1.8rem;align-items:center;padding:1.5rem 1.6rem;margin-bottom:1rem;border:1px solid var(--rule);background:#fff}
+.ess-meta{display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;margin-bottom:0.5rem}
+.ess-date{font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;color:var(--accent)}
+.ess-type{font-size:0.62rem;font-weight:500;background:var(--ink);color:var(--paper);padding:0.12rem 0.5rem}
+.ess-new{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--accent);border:1px solid var(--accent);padding:0.1rem 0.45rem}
+.ess-card-title{font-family:'Noto Serif JP','Playfair Display',serif;font-size:1.15rem;font-weight:700;line-height:1.55;margin-bottom:0.5rem}
+.ess-card-title a:hover{color:var(--accent)}
+.ess-card-summary{font-size:0.82rem;line-height:1.85;color:var(--ink-mid);margin-bottom:0.6rem}
+.ess-card-action{align-self:center}
+.ess-btn{display:inline-block;font-size:0.76rem;font-weight:500;background:var(--ink);color:var(--paper);padding:0.7rem 1.4rem;white-space:nowrap;transition:background 0.15s}
+.ess-btn:hover{background:var(--accent)}
+.ess-btn.off{background:var(--paper-warm);color:var(--ink-light);pointer-events:none}
 .sidebar-section{margin-bottom:2rem}
 .sidebar-title{font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-top:2px solid var(--ink);padding-top:0.5rem;margin-bottom:0.8rem}
 .tag-cloud{display:flex;flex-wrap:wrap;gap:0.4rem}
@@ -409,6 +435,11 @@ footer{border-top:3px solid var(--ink);padding:1.2rem 2rem;display:flex;justify-
   .essays-layout{grid-template-columns:minmax(0,1fr);gap:2rem;padding:1.5rem 0}
   .essays-side{position:static}
   .essay-sidebar{display:none}
+  #page-essays .essays-header{padding:2rem 0 1.4rem}
+  #page-essays .essays-header .page-title{font-size:1.7rem}
+  .ess-card{grid-template-columns:1fr;padding:1.2rem}
+  .ess-card-action{justify-self:start}
+  .ess-btn{min-height:44px;display:inline-flex;align-items:center}
 
   /* 生活保護ガイド */
   .guide-layout{grid-template-columns:1fr;gap:0.8rem}

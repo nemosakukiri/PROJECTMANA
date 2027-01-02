@@ -4132,33 +4132,28 @@ function renderEssays(data) {
   if (!data.length) { list.innerHTML = '<div style="padding:2rem 0;color:var(--ink-light);font-size:0.83rem">該当する論考がありません</div>'; return; }
   const featured = data.find(e => e.featured === '1');
   const rest = data.filter(e => e !== featured);
+  const card = (e, isNew) => {
+    const action = e.url
+      ? `<a class="ess-btn" href="${e.url}" target="_blank" rel="noopener">読む →</a>`
+      : `<span class="ess-btn off">${e.status==='執筆中'?'執筆中':'準備中'}</span>`;
+    const title = e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.title}</a>` : e.title;
+    return `<article class="ess-card">
+      <div>
+        <div class="ess-meta">
+          <span class="ess-date">${e.date}</span>
+          <span class="ess-type">${e.type}</span>
+          ${isNew?'<span class="ess-new">最新</span>':''}
+        </div>
+        <h2 class="ess-card-title">${title}</h2>
+        <p class="ess-card-summary">${e.summary}</p>
+        <div>${renderEssayTags(e.tags)}</div>
+      </div>
+      <div class="ess-card-action">${action}</div>
+    </article>`;
+  };
   let html = '';
-  if (featured) {
-    html += `<div style="border-bottom:1px solid var(--rule);padding-bottom:2rem;margin-bottom:2rem">
-      <div style="display:flex;gap:0.8rem;align-items:center;margin-bottom:0.6rem">
-        <span style="font-family:'DM Mono',monospace;font-size:0.6rem;background:var(--ink);color:var(--paper);padding:0.15rem 0.5rem">最新</span>
-        <span style="font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--accent)">${featured.type}</span>
-        <span style="font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--ink-light)">${featured.date}</span>
-      </div>
-      <h2 style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;line-height:1.2;margin-bottom:0.8rem">${featured.title}</h2>
-      <p style="font-size:0.85rem;line-height:1.9;color:var(--ink-mid);margin-bottom:1rem">${featured.summary}</p>
-      <div style="margin-bottom:1rem">${renderEssayTags(featured.tags)}</div>
-      ${featured.url?`<a href="${featured.url}" target="_blank" class="btn-primary" style="display:inline-flex">報告書を読む（PDF）→</a>`:featured.status==='執筆中'?`<span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--ink-light)">執筆中</span>`:`<span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--ink-light)">PDF準備中</span>`}
-    </div>`;
-  }
-  html += rest.map(e => `
-    <div style="padding:1rem 0;border-bottom:1px solid var(--rule)">
-      <div style="display:flex;gap:0.8rem;align-items:center;margin-bottom:0.4rem">
-        <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--accent)">${e.type}</span>
-        <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--ink-light)">${e.date}</span>
-        ${e.status==='執筆中'?`<span style="font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--ink-light);border:1px solid var(--rule);padding:0.1rem 0.35rem">執筆中</span>`:''}
-      </div>
-      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.3;margin-bottom:0.4rem">
-        ${e.url?`<a href="${e.url}" target="_blank" style="border-bottom:1px solid var(--rule)">${e.title}</a>`:e.title}
-      </div>
-      <p style="font-size:0.8rem;line-height:1.75;color:var(--ink-mid);margin-bottom:0.5rem">${e.summary}</p>
-      <div>${renderEssayTags(e.tags)}</div>
-    </div>`).join('');
+  if (featured) html += card(featured, true);
+  html += rest.map(e => card(e, false)).join('');
   list.innerHTML = html;
 }
 
@@ -4180,8 +4175,14 @@ function buildEssayFilters(data) {
 
 function filterEssays() {
   const tag  = document.getElementById('essay-tag-filter').value;
-  const type = document.getElementById('essay-type-filter').value;
+  const activeSeg = document.querySelector('#essay-type-seg button.active');
+  const type = activeSeg ? activeSeg.dataset.type : '';
   renderEssays(essayData.filter(e=>(!tag||(e.tags||'').includes(tag))&&(!type||e.type===type)));
+}
+
+function setEssayType(btn) {
+  document.querySelectorAll('#essay-type-seg button').forEach(b => b.classList.toggle('active', b === btn));
+  filterEssays();
 }
 
 function filterEssayByTag(tag) {
